@@ -1,7 +1,7 @@
 {
   "name": "ReSieve",
-  "version": "1.3.0",
-  "sourceModelVersion": "2026-11-18.2",
+  "version": "1.4.0",
+  "sourceModelVersion": "2026-11-30.1",
   "architecture": "MiniRBT-H256-6L",
   "parameters": 10345730,
   "languages": [
@@ -12,7 +12,7 @@
     "content",
     "promotion"
   ],
-  "threshold": 0.9835,
+  "threshold": 0.96,
   "sequenceLength": 128,
   "overlapTokens": 16,
   "maximumTokens": 1024,
@@ -22,8 +22,8 @@
   "aggregation": "minimum_window_probability",
   "coreml": {
     "file": "coreml/ReSieve.mlmodel",
-    "sha256": "cc22ed4e6b12635a72ebed20c407cd53d8a5af0d498884eb73ec9c082b401e10",
-    "bytes": 20571001,
+    "sha256": "dbd553efc057d0638ca7c42fa4c342af1290ef289565af65d14c8cfaa49780a4",
+    "bytes": 20570999,
     "weightBits": 16,
     "computeUnits": "CPU_ONLY",
     "inputs": {
@@ -53,7 +53,7 @@
   },
   "pytorch": {
     "file": "pytorch/model.safetensors",
-    "sha256": "1099f918bae20465fc71194bbdb596f515ee03fbd806e14afabf960d88f6664a",
+    "sha256": "89e551a3fbe8b83a4d9a52820d91b5339206bf19db67b4d4d755605ca09663b7",
     "bytes": 41394928,
     "weightBits": 32
   },

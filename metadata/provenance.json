@@ -1,6 +1,6 @@
 {
   "name": "ReSieve",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "base": {
     "repository": "https://huggingface.co/hfl/minirbt-h256",
     "revision": "446e1b4012b10946f479563005700c54c9db3f7c",
@@ -45,20 +45,20 @@
   ],
   "privateAdaptation": "Independently reviewed local device examples and authored contrasts contributed to adaptation. Raw messages, private annotations, training splits, and optimizer state are excluded. Exact training reproduction requires those non-distributed inputs.",
   "scopeOfLicense": "The license covers the distributed model weights and documentation, subject to upstream notices. It does not relicense source datasets; no raw corpus is included.",
-  "sourceModelVersion": "2026-11-30.1",
+  "sourceModelVersion": "2026-12-05.1",
   "adaptation": {
-    "previousVersion": "1.3.0",
-    "previousCoreMLSHA256": "cc22ed4e6b12635a72ebed20c407cd53d8a5af0d498884eb73ec9c082b401e10",
-    "selectedStage": "40e",
-    "selectedEpoch": 2,
+    "previousVersion": "1.4.0",
+    "previousCoreMLSHA256": "dbd553efc057d0638ca7c42fa4c342af1290ef289565af65d14c8cfaa49780a4",
+    "selectedStage": "r4-s1",
+    "selectedEpoch": 1,
     "selectedStageLearningRate": 4e-06,
-    "augmentedRows": 13650,
-    "replayRows": 7899,
-    "nativeWindows": 716,
-    "countsMeaning": "Augmented rows include repeated, weighted, simplified/traditional and windowed views; not independent messages.",
+    "augmentedRows": 14215,
+    "replayRows": 4750,
+    "nativeWindows": 4969,
+    "countsMeaning": "Augmented windows include repeated, weighted, simplified/traditional, obfuscation-augmented and sliding-window views; not independent messages.",
     "evaluation": "docs/evaluation.md",
     "applicationSourceCommit": "c04d1641c6",
-    "coreMLSHA256": "dbd553efc057d0638ca7c42fa4c342af1290ef289565af65d14c8cfaa49780a4",
-    "pytorchSHA256": "89e551a3fbe8b83a4d9a52820d91b5339206bf19db67b4d4d755605ca09663b7"
+    "coreMLSHA256": "bf587118f837838f3ecbb2e86f2254bd741b0a4b5cb35bd31f3143b6e55a5833",
+    "pytorchSHA256": "75d10a372e642bc4df65130c0de4d951d358746ea91ce66e2202e65d4b3ac841"
   }
 }

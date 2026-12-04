@@ -1,14 +1,14 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "vectors": 100,
   "windowCases": 12,
-  "maximumConversionError": 0.0031456351280212402,
-  "maximumReferenceError": 0.0031456053256988525,
+  "maximumConversionError": 0.0009021759033203125,
+  "maximumReferenceError": 0.002608780860900879,
   "parameters": 10345730,
   "threshold": 0.96,
   "offlineLoads": true,
   "rawSamplesDistributed": false,
-  "coreMLSHA256": "dbd553efc057d0638ca7c42fa4c342af1290ef289565af65d14c8cfaa49780a4",
-  "pytorchSHA256": "89e551a3fbe8b83a4d9a52820d91b5339206bf19db67b4d4d755605ca09663b7",
+  "coreMLSHA256": "bf587118f837838f3ecbb2e86f2254bd741b0a4b5cb35bd31f3143b6e55a5833",
+  "pytorchSHA256": "75d10a372e642bc4df65130c0de4d951d358746ea91ce66e2202e65d4b3ac841",
   "localMarkdownLinksVerified": true
 }

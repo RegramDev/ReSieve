@@ -8,7 +8,7 @@ ReSieve 是 Regram 使用的端侧中文广告与推广意图识别模型。推�
 
 | 项目 | 说明 |
 | --- | --- |
-| 当前版本 | **1.5.0**（内部模型版本 `2026-12-05.1`，第 `r4-s1` 阶段第 1 个 epoch） |
+| 当前版本 | **1.6.0**（内部模型版本 `2026-12-19.1`，第 `r5-s1` 阶段第 1 个 epoch） |
 | 基础架构 | `MiniRBT-H256-6L`（6 层 BERT，隐藏维度 256，`10,345,730` 参数） |
 | 支持语言 | 简体中文（`zh-Hans`）、繁体中文（`zh-Hant`） |
 | 分类标签 | `["content", "promotion"]` |
@@ -22,13 +22,13 @@ ReSieve 是 Regram 使用的端侧中文广告与推广意图识别模型。推�
 
 | 路径 | 用途 | 大小 |
 | --- | --- | --- |
-| [coreml/ReSieve.mlmodel](coreml/ReSieve.mlmodel) | Core ML 模型（FP16 权重，推荐 `CPU_ONLY`） | 20,571,005 字节 |
+| [coreml/ReSieve.mlmodel](coreml/ReSieve.mlmodel) | Core ML 模型（FP16 权重，推荐 `CPU_ONLY`） | 20,571,012 字节 |
 | [coreml/RGAdModel.json](coreml/RGAdModel.json) | Core ML 清单（阈值、摘要与转换误差） | — |
 | [pytorch/model.safetensors](pytorch/model.safetensors) | PyTorch / Transformers 模型（FP32 权重） | 41,394,928 字节 |
 | [pytorch/vocab.txt](pytorch/vocab.txt) | 21,128 词 WordPiece 词表（与原生分词器共享） | — |
 | [model.json](model.json) | 规范化规则、分窗参数、输入输出契约与文件校验信息 | — |
 | [docs/inference.md](docs/inference.md) | 文本预处理、滑窗算法与双后端推理说明 | — |
-| [docs/evaluation.md](docs/evaluation.md) | 1.5.0 分类基准、专项诊断与一致性验收记录 | — |
+| [docs/evaluation.md](docs/evaluation.md) | 1.6.0 分类基准、专项诊断与一致性验收记录 | — |
 | [metadata/provenance.json](metadata/provenance.json) | 基础模型、公开参考来源与增量微调元信息 | — |
 | [metadata/verification.json](metadata/verification.json) | 转换误差、离线重载校验与窗口边界验收结果 | — |
 | [SHA256SUMS](SHA256SUMS) | 仓库内全部发布文件的 SHA-256 校验清单 | — |
@@ -77,18 +77,18 @@ print({"content": float(probs[0]), "promotion": float(probs[1])})
 
 完整的文本规范化顺序、长文本滑窗与边界处理说明见 [docs/inference.md](docs/inference.md)。
 
-## 1.5.0 评估摘要
+## 1.6.0 评估摘要
 
-以下为 **1.5.0** 实测结果摘要，完整指标、基线对照及边界说明见 [docs/evaluation.md](docs/evaluation.md)：
+以下为 **1.6.0** 实测结果摘要，完整指标、基线对照及边界说明见 [docs/evaluation.md](docs/evaluation.md)：
 
-| 检查项 | 1.5.0 实测结果 | 备注 |
+| 检查项 | 1.6.0 实测结果 | 备注 |
 | --- | --- | --- |
-| 域内留出验证集（476 条，模板分组零重叠） | Precision **100.00%**，Recall **93.09%**，正常类 FPR **0.00%**（FP=0） | 较 1.4.0 召回 +18.54%，`0.90`～`0.98` 全档零误杀 |
-| 公开回放防遗忘集（1,000 条） | Precision **99.46%**，Recall **73.00%**，正常类 FPR **0.40%**（FP=2/500） | Precision 反超 1.4.0（99.42%），召回翻倍 |
-| 人工核对专项集（108 条金标） | 漏检对抗广告 **37/61**（1.4.0 为 3/61），误杀纠偏 **14/15**，混合正文 **5/5** | 补齐插点/短横/谐音对抗变体并修复砸壳误杀 |
-| FP32 ↔ FP16 导出一致性（`CPU_ONLY`） | 100 条转换向量最大概率差 `0.00090`（< `0.01`）；全量 478 条（含 152 条多窗）零判定分歧；12/12 边界通过 | 兼容现网 `specVersion=5` 契约，即插即用 |
+| 域内留出验证集（500 条，有效 498 条，模板分组零重叠） | Precision **98.23%**，Recall **88.80%**，正常类 FPR **1.61%**（FP=4） | 较 1.5.0（FP=16，FPR 6.45%）误杀大幅降低 75% |
+| 公开回放防遗忘集（1,000 条） | Precision **100.00%**，Recall **69.60%**，正常类 FPR **0.00%**（FP=0/500） | 公开正常类实现零误杀（1.5.0 为 2/500） |
+| 人工核对专项集（留出 26 条 / 全量 64 条金标） | 留出未见误杀纠偏 **7/7**、混合正文 **1/1**；最终版留出 **12/18**（0 FP），全量 Precision **92.59%** | 消除入群验证、欢迎消息、新闻来源标注、上传致谢、开源分享与去广告规则误杀 |
+| FP32 ↔ FP16 导出一致性（原生 macOS `CPU_ONLY`） | 100 条转换向量最大概率差 `0.00109`（< `0.01`），判定零分歧（`0/100`）；12/12 边界通过 | 兼容现网 `specVersion=5` 契约，即插即用 |
 
-相比 1.4.0，本版纳入 2026-12-04 多端导出的 19,141 条样本经去重清洗后的 3,189 条高纯度唯一语料，结合公开正常文本回放与黑产插字/简繁对抗增强完成增量微调，在不牺牲正常内容零误伤的前提下大幅提升域内广告召回率与对抗变体识别能力。
+相比 1.5.0，本版纳入 2026-12-19 多端导出的 25,967 条样本经去重清洗后的 5,609 条高纯度唯一语料，结合公开正常文本回放与简繁/黑产插字对抗增强完成 1-epoch 增量微调，显著收敛入群验证、系统通知、开源分享与新闻来源标注等高频误杀，同时保持公开防遗忘集零误伤与 `specVersion=5` Core ML 无损兼容。
 
 ## 边界与使用建议
 
